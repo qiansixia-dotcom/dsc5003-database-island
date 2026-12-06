@@ -1,0 +1,94 @@
+{
+  "questions": 582,
+  "types": {
+    "choice": 546,
+    "sql": 26,
+    "ra": 10
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "数据库与ER建模",
+      "questions": 50,
+      "directly_cited": 53,
+      "pages": 90
+    },
+    {
+      "chapter": 2,
+      "title": "关系模型与转表",
+      "questions": 28,
+      "directly_cited": 38,
+      "pages": 67
+    },
+    {
+      "chapter": 3,
+      "title": "关系代数深水区",
+      "questions": 105,
+      "directly_cited": 30,
+      "pages": 59
+    },
+    {
+      "chapter": 4,
+      "title": "SQL查询训练营",
+      "questions": 118,
+      "directly_cited": 43,
+      "pages": 77
+    },
+    {
+      "chapter": 5,
+      "title": "约束与触发器",
+      "questions": 28,
+      "directly_cited": 32,
+      "pages": 49
+    },
+    {
+      "chapter": 6,
+      "title": "函数依赖与规范化",
+      "questions": 36,
+      "directly_cited": 35,
+      "pages": 65
+    },
+    {
+      "chapter": 7,
+      "title": "数据库应用",
+      "questions": 40,
+      "directly_cited": 33,
+      "pages": 39
+    },
+    {
+      "chapter": 8,
+      "title": "复杂度与外存",
+      "questions": 38,
+      "directly_cited": 18,
+      "pages": 23
+    },
+    {
+      "chapter": 9,
+      "title": "存储与索引",
+      "questions": 63,
+      "directly_cited": 43,
+      "pages": 54
+    },
+    {
+      "chapter": 10,
+      "title": "查询执行与代价",
+      "questions": 28,
+      "directly_cited": 20,
+      "pages": 34
+    },
+    {
+      "chapter": 11,
+      "title": "并行与MapReduce",
+      "questions": 24,
+      "directly_cited": 37,
+      "pages": 80
+    },
+    {
+      "chapter": 12,
+      "title": "事务与并发",
+      "questions": 24,
+      "directly_cited": 38,
+      "pages": 62
+    }
+  ]
+}

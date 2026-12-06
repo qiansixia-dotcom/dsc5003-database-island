@@ -1,0 +1,13 @@
+.runtime/
+__pycache__/
+artifacts/
+.DS_Store
+node_modules/
+.env
+.env.*
+*.log
+*.sqlite3
+*.pdf
+*backup*.json
+*学习记录*.json
+*备份*.json

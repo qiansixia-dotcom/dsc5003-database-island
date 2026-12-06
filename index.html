@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f7f2"><title>数据库奇遇岛 · DSC5003</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script><script defer src="glossary.js"></script><script defer src="visuals.js"></script><script defer src="app.js"></script>
+  <style>
+    #island-buddy{position:fixed;right:22px;bottom:18px;z-index:4;display:flex;align-items:flex-end;gap:8px;pointer-events:none}
+    #island-buddy button,.buddy-panel{pointer-events:auto}
+    .buddy-panel{width:282px;max-width:calc(100vw - 125px);padding:16px;background:#fffdf5;border:1px solid #d9dfcd;border-radius:20px 20px 4px 20px;box-shadow:0 8px 28px #243d3818;margin-bottom:32px}
+    .buddy-panel[hidden]{display:none}
+    .buddy-title{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#3b705f}
+    #buddy-message{font-size:13px;line-height:1.8;margin:12px 0;max-height:180px;overflow:auto;white-space:pre-wrap}
+    .buddy-actions{display:flex;flex-wrap:wrap;gap:6px}
+    .buddy-actions button{font-size:11px;padding:6px 8px;background:#eef4e9}
+    .buddy-disclaimer{display:block;margin-top:10px;font-size:10px;color:#6f7b72}
+    #buddy-pet{width:95px;padding:0;border:0;background:transparent}
+    #buddy-pet .mascot{width:95px;height:auto;display:block;filter:drop-shadow(0 5px 5px #243d3815);transform-origin:bottom center;animation:buddy-breathe 3.6s ease-in-out infinite;pointer-events:none}
+    #buddy-pet span{display:block;font-size:11px;background:#fce8ec;border:1px solid #efd1d8;border-radius:20px;padding:4px}
+    #island-buddy[data-mood="happy"] #buddy-pet .mascot{animation:buddy-hop .6s ease-in-out 4}
+    #island-buddy[data-mood="thinking"] #buddy-pet .mascot{animation:buddy-tilt 1.3s ease-in-out 3}
+    #island-buddy[data-mood="talking"] #buddy-pet .mascot{animation:buddy-hop 1s ease-in-out 3}
+    @keyframes buddy-breathe{50%{transform:translateY(-5px) rotate(2deg)}}
+    @keyframes buddy-hop{40%{transform:translateY(-12px) rotate(-5deg)}70%{transform:translateY(-3px) rotate(5deg)}}
+    @keyframes buddy-tilt{50%{transform:rotate(-9deg)}}
+    @media(max-width:700px){#island-buddy{right:8px;bottom:8px;gap:4px}.buddy-panel{width:240px;padding:12px;margin-bottom:24px}#buddy-pet,#buddy-pet .mascot{width:76px}.workspace{padding-bottom:100px}}
+    @media(prefers-reduced-motion:reduce){#island-buddy #buddy-pet .mascot{animation:none!important}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <aside class="sidebar">
+    <a class="brand" href="#home"><span class="brand-icon">⌘</span><span>数据库奇遇岛<small>DATABASE ADVENTURE</small></span></a>
+    <div class="course-label"><i></i> DSC 5003 <span>期末练习</span></div>
+    <p class="nav-caption">和吉伊一起，拆解难题</p>
+    <nav aria-label="主要导航">
+      <button data-nav="home">▦ <span>探索地图</span></button>
+      <button data-nav="practice">▷ <span>自由练习</span></button>
+      <button data-nav="ra">🧩 <span>关系代数闯关</span></button>
+      <button data-nav="sql">⌨ <span>SQL 实战</span></button>
+      <button data-nav="visual">◉ <span>可视化工坊</span></button>
+      <button data-nav="mindmap">⌘ <span>知识树与公式</span></button>
+      <button data-nav="glossary">▧ <span>课件名词解释</span></button>
+      <button data-nav="sources">▤ <span>原课件与覆盖</span></button>
+      <button data-nav="exam">◷ <span>限时模拟</span></button>
+      <button data-nav="wrong">↺ <span>错题补给站</span><b id="wrong-count">0</b></button>
+      <button data-nav="bookmarks">☆ <span>收藏口袋</span><b id="bookmark-count">0</b></button>
+      <button data-nav="progress">▥ <span>战绩与备份</span></button>
+    </nav>
+    <div class="sidebar-note"><strong>难题，不用靠蒙。</strong><p>先定候选，再找缺项。<br>每一步都有理由和原页。</p><span>本地运行 · 不需 API</span></div>
+  </aside>
+  <div class="workspace">
+    <header><span>学习空间 <i>/</i> <b id="page-title">探索地图</b></span><span id="connection">连接练习引擎…</span></header>
+    <div id="storage-warning" role="alert" hidden></div>
+    <main id="main" tabindex="-1"></main>
+    <footer>课件衍生自编练习 · 非官方真题 · 复习优先级是学习建议，不是老师确认的考试权重。<br>与5001、原5003阅读器的记录完全分开；题量不等于699页所有细节均已出题。</footer>
+  </div>
+  <dialog id="modal"><div class="modal-top"><strong id="modal-title"></strong><button id="close-modal" aria-label="关闭窗口">✕</button></div><div id="modal-body"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <input id="import-file" type="file" accept="application/json" hidden>
+</body>
+</html>

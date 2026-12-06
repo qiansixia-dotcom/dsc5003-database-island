@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict');
+const {divisionModel,closure,conflicts,ioCost}=require('./visuals.js');
+const owned=[[true,true,false],[true,false,true],[false,false,false]];
+assert.deepEqual(divisionModel(owned,[true,true,false]).good,[0]);
+assert.deepEqual(divisionModel(owned,[false,false,false]).good,[0,1,2]);
+assert.deepEqual(divisionModel(owned,[false,false,false],true).good,[0,1]);
+assert.deepEqual(divisionModel(owned,[true,true,true]).good,[]);
+const dependencies=[['AB','C'],['AD','E'],['B','D'],['AF','B']];
+assert.deepEqual(closure(['A','B'],dependencies).at(-1).attributes,['A','B','C','D','E']);
+assert.deepEqual(closure(['A','F'],dependencies).at(-1).attributes,['A','B','C','D','E','F']);
+assert.deepEqual(closure([],dependencies).at(-1).attributes,[]);
+assert.equal(conflicts('R1(A) W2(A) R2(B) W1(B)').cyclic,true);
+assert.deepEqual(conflicts('W1(A) R2(A) W2(B) R3(B)').order,[1,2,3]);
+assert.equal(conflicts('R1(A) R2(A)').edges.length,0);
+assert.throws(()=>conflicts('R1(A) xyz'));
+assert.deepEqual(ioCost(1000,200,10000),{page:201000,tuple:2001000,merge:6000});
+console.log('Visual models: division, closure, conflict graph and I/O passed');
