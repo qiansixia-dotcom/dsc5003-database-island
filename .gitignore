@@ -8,6 +8,7 @@ node_modules/
 *.log
 *.sqlite3
 *.pdf
+!sources/pdfs/*.pdf
 *backup*.json
 *学习记录*.json
 *备份*.json

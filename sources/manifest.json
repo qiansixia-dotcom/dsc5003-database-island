@@ -1,0 +1,86 @@
+[
+  {
+    "filename": "DSC5003-11parallelism.pdf",
+    "sha256": "340f876880173943e18cbf58e99e6e350e45a6e473d859df97e2de75c8bf3d22",
+    "pages": 80,
+    "chapter": 11,
+    "empty_pages": []
+  },
+  {
+    "filename": "DSC5003_10query evaluation.pdf",
+    "sha256": "e59de523b62fdef6025a8a5469704bd665e8824be9872e374846129df9be0585",
+    "pages": 34,
+    "chapter": 10,
+    "empty_pages": []
+  },
+  {
+    "filename": "DSC5003_12transaction.pdf",
+    "sha256": "32da82c286e25886c5e84739fd77ac0d86575b18ee43e48be3bebe5e350f767e",
+    "pages": 62,
+    "chapter": 12,
+    "empty_pages": []
+  },
+  {
+    "filename": "DSC5003_1introduction%26ER.pdf",
+    "sha256": "1a5a7baa0f545e06a5169e0dd72477ddc319200c337e99cd154b88d92bef5df2",
+    "pages": 90,
+    "chapter": 1,
+    "empty_pages": []
+  },
+  {
+    "filename": "DSC5003_2relational.pdf",
+    "sha256": "e1ada039fe78f766182a96fac88570a427697ecbd46b4d8b727ea5fbaad561ab",
+    "pages": 67,
+    "chapter": 2,
+    "empty_pages": []
+  },
+  {
+    "filename": "DSC5003_3algebra.pdf",
+    "sha256": "e2b671db644a88e229b01e2ce0bc107748fcb101f9ba5be62334f34d48f3e754",
+    "pages": 59,
+    "chapter": 3,
+    "empty_pages": []
+  },
+  {
+    "filename": "DSC5003_4sql.pdf",
+    "sha256": "b18f3b731b4409bcb388fb4899ca77428da809220acbd9d6301d940b2e2fb7e9",
+    "pages": 77,
+    "chapter": 4,
+    "empty_pages": []
+  },
+  {
+    "filename": "DSC5003_5constraint.pdf",
+    "sha256": "6795720887d11f46cbcecdd18b0130cd3fb5f420c655f8bb84a4e916ab3e85aa",
+    "pages": 49,
+    "chapter": 5,
+    "empty_pages": []
+  },
+  {
+    "filename": "DSC5003_6design-theory (3).pdf",
+    "sha256": "54337acb25f075c741537f4c1b25d2f6c0be5867bc123e244d0876fbcc66cd72",
+    "pages": 65,
+    "chapter": 6,
+    "empty_pages": []
+  },
+  {
+    "filename": "DSC5003_7application.pdf",
+    "sha256": "649ec3854f23ed958dddb7404080e7478652d66cb6f78dd2feace28b1c1b49d1",
+    "pages": 39,
+    "chapter": 7,
+    "empty_pages": []
+  },
+  {
+    "filename": "DSC5003_8time-complexity (1).pdf",
+    "sha256": "d9e5153ed17da8cf3970eed80095ae35045b5c6851b49e21677627a494bf4b66",
+    "pages": 23,
+    "chapter": 8,
+    "empty_pages": []
+  },
+  {
+    "filename": "DSC5003_9storage and indexing.pdf",
+    "sha256": "8a9724799b4c31dac777615eb48d48708cc6b1a1f43ae7602ac9bbf6a836bedb",
+    "pages": 54,
+    "chapter": 9,
+    "empty_pages": []
+  }
+]

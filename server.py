@@ -5,6 +5,7 @@ import mimetypes
 import re
 import sqlite3
 import threading
+import zipfile
 from collections import Counter
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -100,6 +101,14 @@ def grade(item, expression):
 
 
 def deck_paths(chapter):
+    bundled = ROOT/"sources"/"manifest.json"
+    if bundled.exists():
+        audit = json.loads(bundled.read_text())
+        entry = next(item for item in audit if item.get("chapter")==chapter)
+        original = ROOT/"sources"/"pdfs"/entry["filename"]
+        if hashlib.sha256(original.read_bytes()).hexdigest()!=entry["sha256"]:
+            raise ValueError("原课件SHA256变化：已停止展示旧引用，请重新核校。")
+        return entry,original,ROOT/"sources"/"previews"/f"T{chapter}.zip"
     audit = json.loads((READER/"import-audit.json").read_text())
     entry = next(item for item in audit if item.get("chapter")==chapter)
     original = ROOT.parent/"materials"/"pdfs"/entry["filename"]
@@ -153,6 +162,9 @@ class Handler(BaseHTTPRequestHandler):
                 entry,original,visual = deck_paths(chapter)
                 if not 1<=page<=entry["pages"]:
                     raise ValueError("页码越界")
+                if match[3]=="image" and visual.suffix==".zip":
+                    with zipfile.ZipFile(visual) as archive:
+                        return self.respond(archive.read(f"page-{page}.webp"),content_type="image/webp")
                 target = original if match[3]=="pdf" else visual/f"page-{page}.png"
                 return self.respond(target.read_bytes(),content_type="application/pdf" if match[3]=="pdf" else "image/png")
             except (OSError,ValueError,TypeError,StopIteration) as error:

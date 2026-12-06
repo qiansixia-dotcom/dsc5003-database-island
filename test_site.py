@@ -1,7 +1,10 @@
 import hashlib
 import json
 import sqlite3
+import threading
 import unittest
+import urllib.error
+import urllib.request
 from collections import Counter
 
 import algebra
@@ -12,6 +15,33 @@ from sql_tasks import TASKS
 
 
 class ContentTests(unittest.TestCase):
+    def test_bundled_source_routes(self):
+        if not (server.ROOT/"sources"/"manifest.json").exists():
+            self.skipTest("Bundled sources are not installed")
+        instance = server.ThreadingHTTPServer(("127.0.0.1",0),server.Handler)
+        worker = threading.Thread(target=instance.serve_forever,daemon=True)
+        worker.start()
+        try:
+            address = f"http://127.0.0.1:{instance.server_port}"
+            for chapter in range(1,13):
+                entry,original,visual = server.deck_paths(chapter)
+                with server.zipfile.ZipFile(visual) as archive:
+                    self.assertEqual(len(archive.namelist()),entry["pages"])
+                    self.assertIsNone(archive.testzip())
+                for page in (1,entry["pages"]):
+                    with urllib.request.urlopen(f"{address}/source/{chapter}/{page}/image") as response:
+                        self.assertEqual(response.headers.get_content_type(),"image/webp")
+                        self.assertEqual(response.read(4),b"RIFF")
+                with urllib.request.urlopen(f"{address}/source/{chapter}/1/pdf") as response:
+                    self.assertEqual(hashlib.sha256(response.read()).hexdigest(),entry["sha256"])
+            with self.assertRaises(urllib.error.HTTPError) as caught:
+                urllib.request.urlopen(f"{address}/source/1/999/image")
+            self.assertEqual(caught.exception.code,404)
+        finally:
+            instance.shutdown()
+            instance.server_close()
+            worker.join()
+
     def test_expanded_chapter_totals(self):
         bank = QUESTIONS+TASKS+algebra.TASKS
         self.assertEqual(Counter(item["chapter"] for item in bank),
@@ -63,7 +93,11 @@ class ContentTests(unittest.TestCase):
                 if item["chapter"]==module["id"]:
                     for page in item["pages"]:
                         self.assertTrue(1<=page<=len(module["pages"]))
-                        self.assertTrue((visual/f"page-{page}.png").is_file())
+                        if visual.suffix==".zip":
+                            with server.zipfile.ZipFile(visual) as archive:
+                                self.assertIn(f"page-{page}.webp",archive.namelist())
+                        else:
+                            self.assertTrue((visual/f"page-{page}.png").is_file())
 
     def test_all_reference_programs_on_all_cases(self):
         for item in server.ALL_TASKS.values():
